@@ -1,0 +1,8 @@
+---
+type: project
+workspace: astrateam
+project:
+  key: ASTRA
+  name: Client Retention Initiative
+lpm:
+  profile: biz

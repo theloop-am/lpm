@@ -1,0 +1,13 @@
+[settings]
+exclude = [
+  ".agents/**",
+  ".claude/**",
+  ".codex/**",
+  ".upstream/**",
+  "AGENTS.md",
+  "CHANGELOG.md",
+  "CLAUDE.md",
+  "bun.lock",
+  "node_modules/**",
+  "openwiki/**",
+]

@@ -1,0 +1,81 @@
+min_version = "2026.6.1"
+
+[settings]
+experimental = true
+lockfile = true
+jobs = 4
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+HK_MISE = 1
+
+[tools]
+bun = "1.4.5"
+hk = "2.16.0"
+node = "26.13.1"
+"npm:@informalsystems/quint" = "0.35.0"
+
+# Linters
+"aqua:grafana/flint" = "0.22.15"
+"aqua:owenlamont/ryl" = "0.30.0"
+biome = "2.6.11"
+rumdl = "0.2.68"
+shellcheck = "0.12.0"
+taplo = "0.10.0"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[tasks."lint:biome"]
+description = "Run Biome linter and formatter check"
+run = "biome check --error-on-warnings ."
+
+[tasks."lint:flint"]
+description = "Run Flint generic file linters (markdown, yaml, toml, shell)"
+run = "flint run --full flint-setup shellcheck rumdl ryl taplo"
+
+[tasks."lint:architecture"]
+description = "Verify Feature-Sliced Design boundaries with Steiger"
+run = "steiger ./src"
+
+[tasks."check:spec"]
+description = "Type-check, unit-test, and model-check Quint formal specifications"
+run = [
+  "quint typecheck spec/lpm.qnt",
+  "quint test spec/lpm.qnt",
+  "quint run spec/lpm.qnt --main=lpm --invariant=safetyInvariants --max-steps=20 --max-samples=300",
+]
+
+[tasks.typecheck]
+description = "Run TypeScript strict type-checking"
+run = "tsc --noEmit"
+
+[tasks.test]
+description = "Run unit tests with Bun"
+run = "bun test"
+
+[tasks.lint]
+description = "Run all linters"
+depends = ["lint:biome", "lint:flint", "lint:architecture"]
+
+[tasks.fmt]
+description = "Format all supported files with Flint and Biome"
+run = [
+  "flint run --full --fix --allow-fixed flint-setup shellcheck rumdl ryl taplo",
+  "biome check --write .",
+]
+
+[tasks."build:local"]
+description = "Compile standalone native lpm binary for the current machine"
+run = "mkdir -p dist && bun build --compile --minify --outfile=dist/lpm src/app/entrypoint/main.ts"
+
+[tasks.check]
+description = "Run all quality gates (same as CI and pre-push)"
+depends = [
+  "lint:biome",
+  "lint:flint",
+  "lint:architecture",
+  "check:spec",
+  "typecheck",
+  "test",
+]

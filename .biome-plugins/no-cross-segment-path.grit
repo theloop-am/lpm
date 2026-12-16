@@ -1,0 +1,9 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+`import $what from $where` as $import where {
+  $filename <: r".*src/(?:shared|app)/.*",
+  $where <: r"[\x22'](?:\.\./)+(?:api|config|lib|entrypoint)/[^\x22']+[\x22']",
+  not $where <: r".*/index\.ts[\x22']",
+  register_diagnostic(span=$import, message="A segment of shared or app must be reached through its index.ts public API.", severity="error")
+}

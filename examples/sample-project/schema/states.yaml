@@ -1,0 +1,18 @@
+---
+states:
+  Backlog:
+    group: backlog
+    color: "#60646C"
+    is_default: true
+  Ready:
+    group: unstarted
+    color: "#3B82F6"
+  In Progress:
+    group: started
+    color: "#F59E0B"
+  Done:
+    group: completed
+    color: "#46A758"
+  Cancelled:
+    group: cancelled
+    color: "#9AA4BC"
