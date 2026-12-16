@@ -1,0 +1,25 @@
+{
+  "name": "@theloop-am/lpm",
+  "version": "0.1.0",
+  "description": "LOOP Project Management CLI — declarative YAML workbench, profiled LOOP linter, dependency graph, and Plane/OpenMetadata sync",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "lpm": "./src/app/entrypoint/main.ts"
+  },
+  "scripts": {
+    "start": "bun run src/app/entrypoint/main.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@feature-sliced/steiger-plugin": "0.7.0",
+    "@types/bun": "1.3.10",
+    "steiger": "0.6.0",
+    "typescript": "5.8.3"
+  }
+}

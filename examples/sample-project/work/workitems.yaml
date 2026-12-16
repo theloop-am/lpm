@@ -1,0 +1,52 @@
+---
+workitems:
+  - id: ASTRA-10
+    title: Client retention analysis in Ivanteevka
+    type: Epic
+    state: In Progress
+    priority: high
+    start_date: "2026-12-16"
+    due_date: "2027-01-15"
+    properties:
+      om_fqn: ProjectManagement.WorkItemType.Epic
+
+  - id: ASTRA-11
+    title: Verify rain impact hypothesis on repeat car wash visits
+    type: Spike
+    state: Ready
+    priority: medium
+    parent: ASTRA-10
+    estimate: 2h
+    description: |
+      **Вопрос:** Снижается ли IPT в дождливые недели за счёт переноса визита или оттока?
+      **Timebox:** 2 часа
+      > **Решение:** заполняется при закрытии
+    properties:
+      om_fqn: ProjectManagement.WorkItemType.Spike
+
+  - id: ASTRA-12
+    title: Build segment of customers with visit delay above 1.5 IPT
+    type: Task
+    state: Backlog
+    priority: medium
+    parent: ASTRA-10
+    estimate: 90m
+    dependencies:
+      blocked_by:
+        - ASTRA-11
+    relations:
+      implemented_by:
+        - ASTRA-11
+    properties:
+      om_fqn: ProjectManagement.WorkItemType.Task
+
+  - id: ASTRA-13
+    title: Prepare weather campaign scenario draft for Postiz
+    type: Task
+    state: Backlog
+    priority: low
+    parent: ASTRA-10
+    estimate: 60m
+    dependencies:
+      blocked_by:
+        - ASTRA-12
